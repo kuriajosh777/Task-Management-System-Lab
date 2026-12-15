@@ -5,9 +5,10 @@ def validate_task_title(title):
     """Raise ValueError if the title is empty or longer than 100 characters."""
     if not isinstance(title, str):
         raise ValueError("Title must be text.")
-    if len(title.strip()) == 0:
+    title = title.strip()
+    if len(title) == 0:
         raise ValueError("Title cannot be empty.")
-    if len(title.strip()) > 100:
+    if len(title) > 100:
         raise ValueError("Title must be 100 characters or fewer.")
     return True
 
@@ -16,9 +17,10 @@ def validate_task_description(description):
     """Raise ValueError if the description is empty or longer than 500 characters."""
     if not isinstance(description, str):
         raise ValueError("Description must be text.")
-    if len(description.strip()) == 0:
+    description = description.strip()
+    if len(description) == 0:
         raise ValueError("Description cannot be empty.")
-    if len(description.strip()) > 500:
+    if len(description) > 500:
         raise ValueError("Description must be 500 characters or fewer.")
     return True
 
